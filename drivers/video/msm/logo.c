@@ -28,6 +28,7 @@
 
 #include <linux/irq.h>
 #include <asm/system.h>
+#include <asm/cacheflush.h>
 
 #define fb_width(fb)	((fb)->var.xres)
 #define fb_height(fb)	((fb)->var.yres)
@@ -214,6 +215,8 @@ int fih_load_565rle_image(char *filename)
 			ptr += 2;
 			count -= 4;
 		}
+		dmac_flush_range(info->screen_base, info->screen_base + fb_size(info));
+		outer_clean_range(info->fix.smem_start, info->fix.smem_start + fb_size(info));
 	}
 
 error1:
